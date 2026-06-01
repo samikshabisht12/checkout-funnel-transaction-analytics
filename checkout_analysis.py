@@ -10,7 +10,7 @@ print("\n--- ORDER STATUS COUNTS ---")
 funnel_counts = orders["order_status"].value_counts()
 print(funnel_counts)
 
-total_orders = len(orders)
+total_orders = len(orders)  
 
 print("\n--- ORDER STATUS PERCENTAGE ---")
 funnel_percent = (funnel_counts / total_orders) * 100
@@ -103,15 +103,17 @@ peak_payment_cancel = peak_data.groupby("payment_type")["order_status"].apply(
 print("Cancellation rate by payment type during peak hour:")
 print(peak_payment_cancel)
 
+import os
 import matplotlib.pyplot as plt
 
+os.makedirs("plots", exist_ok=True)
 
 plt.figure()
 orders["order_status"].value_counts().plot(kind="bar")
 plt.title("Order Status Distribution")
 plt.xlabel("Order Status")
 plt.ylabel("Count")
-plt.savefig("funnel.png")
+plt.savefig("plots/funnel.png")
 plt.close()
 
 
@@ -120,7 +122,7 @@ cancel_rate_by_payment.plot(kind="bar")
 plt.title("Cancellation Rate by Payment Type")
 plt.xlabel("Payment Type")
 plt.ylabel("Cancellation Rate")
-plt.savefig("payment_cancel.png")
+plt.savefig("plots/payment_cancel.png")
 plt.close()
 
 
@@ -130,5 +132,5 @@ hourly_cancel.plot()
 plt.title("Hourly Cancellation Rate")
 plt.xlabel("Hour of Day")
 plt.ylabel("Cancellation Rate")
-plt.savefig("hourly_trend.png")
+plt.savefig("plots/hourly_trend.png")
 plt.close()
